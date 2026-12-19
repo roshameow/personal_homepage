@@ -1,5 +1,9 @@
 <!-- start custom head snippets -->
 
-<!-- insert favicons. use http://realfavicongenerator.net/ -->
-<link rel="shortcut icon" type="image/x-icon" href="{{ site.baseurl }}/docs/images/logo.ico">
+<!-- Favicons. Root-level files exist because browsers request /favicon.ico and
+     Safari requests /apple-touch-icon*.png regardless of these links;
+     all are generated from docs/images/logo.svg. -->
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
+<link rel="icon" href="{{ '/docs/images/logo.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 <!-- end custom head snippets -->
