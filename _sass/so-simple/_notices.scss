@@ -1,3 +1,7 @@
+@use "sass:color";
+@use "functions/yiq";
+@use "variables";
+
 /* ==========================================================================
    NOTICE TEXT BLOCKS
    ========================================================================== */
@@ -13,8 +17,8 @@
 @mixin notice($notice-color) {
   margin: 2em 0 !important; /* override*/
   padding: 1em;
-  @include yiq-contrasted($notice-color);
-  border-radius: $border-radius;
+  @include yiq.yiq-contrasted($notice-color);
+  border-radius: variables.$border-radius;
   -webkit-box-shadow: 0 1px 1px rgba($notice-color, 0.25);
   box-shadow: 0 1px 1px rgba($notice-color, 0.25);
 
@@ -42,10 +46,10 @@
   }
 
   a {
-    color: mix(#000, $notice-color, 75%);
+    color: color.mix(#000, $notice-color, 75%);
 
     &:hover {
-      color: mix(#000, $notice-color, 60%);
+      color: color.mix(#000, $notice-color, 60%);
     }
   }
 

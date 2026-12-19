@@ -1,3 +1,6 @@
+@use "mixins/breakpoint";
+@use "variables";
+
 /* ==========================================================================
    Author
    ========================================================================== */
@@ -8,7 +11,7 @@
   height: auto;
   border-radius: 50%;
 
-  @include breakpoint($large) {
+  @include breakpoint.breakpoint(variables.$large) {
     margin-right: 0;
     margin-bottom: 1em;
     width: 100px;
@@ -17,7 +20,7 @@
 }
 
 .author-name {
-  @include breakpoint($large) {
+  @include breakpoint.breakpoint(variables.$large) {
     margin-bottom: 0.5em;
   }
 }
@@ -28,7 +31,7 @@
   padding: 0;
   list-style: none;
 
-  @include breakpoint($large) {
+  @include breakpoint.breakpoint(variables.$large) {
     display: block;
   }
 }
@@ -37,7 +40,7 @@
   display: inline;
   padding-right: 0.5em;
 
-  @include breakpoint($large) {
+  @include breakpoint.breakpoint(variables.$large) {
     padding: 0.25em;
   }
 

@@ -1,3 +1,5 @@
+@use "variables";
+
 /* ==========================================================================
    Syntax highlighting
    ========================================================================== */
@@ -17,7 +19,7 @@ div.highlighter-rouge,
 figure.highlight {
   position: relative;
   margin-bottom: 1em;
-  font-family: $monospace-font-family;
+  font-family: variables.$monospace-font-family;
   font-size: 0.5;
   line-height: 1.2;
 

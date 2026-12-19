@@ -1,0 +1,12 @@
+@use "sass:math";
+
+/* Minimal replacement for the vendored Breakpoint library, which predates the
+   Sass module system. The theme only uses min-width queries converted to ems
+   (Breakpoint's "to ems" setting with its default 16px base font size). */
+$breakpoint-base-font-size: 16px !default;
+
+@mixin breakpoint($min-width) {
+  @media (min-width: math.div($min-width, $breakpoint-base-font-size) * 1em) {
+    @content;
+  }
+}

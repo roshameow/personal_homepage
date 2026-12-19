@@ -1,3 +1,35 @@
+@use "sass:color";
+@use "sass:list";
+@use "functions/color" as functions-color;
+@use "functions/yiq";
+@use "variables";
+@use "notices";
+
+// Skin inputs, configured by each assets/css/skins/*.scss via `@use "so-simple/skin" with (...)`.
+$accent-color: null !default;
+$background-color: null !default;
+$base-color: null !default;
+$base00: null !default;
+$base04: null !default;
+$base05: null !default;
+$base06: null !default;
+$base08: null !default;
+$base09: null !default;
+$base0a: null !default;
+$base0b: null !default;
+$base0c: null !default;
+$base0d: null !default;
+$base0e: null !default;
+$border-color: null !default;
+$danger-color: null !default;
+$info-color: null !default;
+$nav-background-color: null !default;
+$nav-color: null !default;
+$primary-color: null !default;
+$success-color: null !default;
+$text-color: null !default;
+$warning-color: null !default;
+
 /* ==========================================================================
    Base elements
    ========================================================================== */
@@ -5,26 +37,26 @@
 /* Quiet Mermaid accents: blend each hue into the active skin, not pure white.
    Nodes have a little more color than their surrounding groups. */
 $mermaid-tones: (
-  mix($accent-color, $info-color, 55%),
-  mix($accent-color, $success-color, 25%),
-  mix($accent-color, $warning-color, 45%),
-  mix($accent-color, $base0e, 25%),
-  mix($accent-color, $base0c, 25%)
+  color.mix($accent-color, $info-color, 55%),
+  color.mix($accent-color, $success-color, 25%),
+  color.mix($accent-color, $warning-color, 45%),
+  color.mix($accent-color, $base0e, 25%),
+  color.mix($accent-color, $base0c, 25%)
 );
 :root {
-  @for $i from 1 through length($mermaid-tones) {
-    $tone: nth($mermaid-tones, $i);
-    --mermaid-palette-#{$i - 1}-node: #{mix($background-color, $tone, 85%)};
-    --mermaid-palette-#{$i - 1}-cluster: #{mix($background-color, $tone, 90%)};
-    --mermaid-palette-#{$i - 1}-border: #{mix($background-color, $tone, 55%)};
+  @for $i from 1 through list.length($mermaid-tones) {
+    $tone: list.nth($mermaid-tones, $i);
+    --mermaid-palette-#{$i - 1}-node: #{color.mix($background-color, $tone, 85%)};
+    --mermaid-palette-#{$i - 1}-cluster: #{color.mix($background-color, $tone, 90%)};
+    --mermaid-palette-#{$i - 1}-border: #{color.mix($background-color, $tone, 55%)};
   }
   --mermaid-background: #{$background-color};
   --mermaid-text: #{$text-color};
   --mermaid-title: #{$accent-color};
   --mermaid-border: #{$border-color};
-  --mermaid-node-border: #{mix($background-color, $accent-color, 65%)};
-  --mermaid-cluster-background: #{mix($background-color, $accent-color, 97%)};
-  --mermaid-line: #{mix($background-color, $accent-color, 40%)};
+  --mermaid-node-border: #{color.mix($background-color, $accent-color, 65%)};
+  --mermaid-cluster-background: #{color.mix($background-color, $accent-color, 97%)};
+  --mermaid-line: #{color.mix($background-color, $accent-color, 40%)};
 }
 
 body {
@@ -37,12 +69,12 @@ a {
   color: $accent-color;
 
   &:hover {
-    color: shade($accent-color, 25%);
+    color: functions-color.shade($accent-color, 25%);
   }
 }
 
 blockquote {
-  background-color: mix($background-color, $accent-color, 90%);
+  background-color: color.mix($background-color, $accent-color, 90%);
   border-left-color: $accent-color;
 }
 
@@ -57,18 +89,18 @@ blockquote {
 }
 
 .copyright {
-  color: lighten($text-color, 25%);
+  color: functions-color.lighten-clamped($text-color, 25%);
   a {
-    color: lighten($text-color, 25%);
+    color: functions-color.lighten-clamped($text-color, 25%);
   }
 }
 
 .taxonomy-title {
-  color: lighten($text-color, 60%);
+  color: functions-color.lighten-clamped($text-color, 60%);
 }
 
 .taxonomy-count {
-  color: lighten($text-color, 50%);
+  color: functions-color.lighten-clamped($text-color, 50%);
 }
 
 .taxonomy-index {
@@ -105,11 +137,11 @@ blockquote {
 }
 
 .theme-subsection-title {
-  color: lighten($text-color, 40%);
+  color: functions-color.lighten-clamped($text-color, 40%);
 }
 
 .entry-theme-subtitle {
-  color: lighten($text-color, 35%);
+  color: functions-color.lighten-clamped($text-color, 35%);
 }
 
 .taxonomy-index-grid {
@@ -130,7 +162,7 @@ blockquote {
 }
 
 .back-to-top {
-  color: lighten($text-color, 50%);
+  color: functions-color.lighten-clamped($text-color, 50%);
 }
 
 .site-nav {
@@ -162,7 +194,7 @@ blockquote {
 }
 
 .toc-wrapper {
-  border-color: mix(#fff, $border-color, 25%);
+  border-color: color.mix(#fff, $border-color, 25%);
 
   h2 {
     color: $base05;
@@ -198,12 +230,12 @@ blockquote {
 .pagination {
   li {
     a {
-      color: mix($text-color, $border-color, 50%);
+      color: color.mix($text-color, $border-color, 50%);
       border-color: $border-color;
 
       &.current,
       &.current.disabled {
-        @include yiq-contrasted(mix($text-color, $border-color, 50%));
+        @include yiq.yiq-contrasted(color.mix($text-color, $border-color, 50%));
       }
 
       &.disabled {
@@ -254,37 +286,37 @@ td {
 
 /* Default notice */
 .notice {
-  @include notice(lighten($base-color, 90%));
+  @include notices.notice(functions-color.lighten-clamped($base-color, 90%));
 }
 
 /* Accent notice */
 .notice--accent {
-  @include notice(mix(#fff, $accent-color, 70%));
+  @include notices.notice(color.mix(#fff, $accent-color, 70%));
 }
 
 /* Primary notice */
 .notice--primary {
-  @include notice(mix(#fff, $primary-color, 70%));
+  @include notices.notice(color.mix(#fff, $primary-color, 70%));
 }
 
 /* Warning notice */
 .notice--warning {
-  @include notice(mix(#fff, $warning-color, 70%));
+  @include notices.notice(color.mix(#fff, $warning-color, 70%));
 }
 
 /* Success notice */
 .notice--success {
-  @include notice(mix(#fff, $success-color, 70%));
+  @include notices.notice(color.mix(#fff, $success-color, 70%));
 }
 
 /* Danger notice */
 .notice--danger {
-  @include notice(mix(#fff, $danger-color, 70%));
+  @include notices.notice(color.mix(#fff, $danger-color, 70%));
 }
 
 /* Info notice */
 .notice--info {
-  @include notice(mix(#fff, $info-color, 70%));
+  @include notices.notice(color.mix(#fff, $info-color, 70%));
 }
 
 /* ==========================================================================
@@ -307,13 +339,13 @@ td {
   $buttoncolors: (primary, $primary-color), (accent, $accent-color), (inverse, #fff),
   (light-outline, transparent),  (success, $success-color),
   (warning, $warning-color),  (danger, $danger-color),  (info, $info-color),
-  (facebook, $facebook-color),  (twitter, $twitter-color),
-  (google-plus, $google-plus-color),  (linkedin, $linkedin-color),
-  (reddit, $reddit-color);
+  (facebook, variables.$facebook-color),  (twitter, variables.$twitter-color),
+  (google-plus, variables.$google-plus-color),  (linkedin, variables.$linkedin-color),
+  (reddit, variables.$reddit-color);
 
   @each $buttoncolor, $color in $buttoncolors {
     &--#{$buttoncolor} {
-      @include yiq-contrasted($color);
+      @include yiq.yiq-contrasted($color);
       @if ($buttoncolor == inverse) {
         border: 1px solid $border-color;
       }
@@ -322,11 +354,11 @@ td {
       }
 
       &:hover {
-        @include yiq-contrasted(mix(#000, $color, 20%));
+        @include yiq.yiq-contrasted(color.mix(#000, $color, 20%));
       }
 
       &:visited {
-        @include yiq-contrasted($color);
+        @include yiq.yiq-contrasted($color);
       }
     }
   }

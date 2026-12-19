@@ -1,3 +1,5 @@
+@use "sass:color";
+@use "sass:math";
 /* ==========================================================================
    Color Functions
    ========================================================================== */
@@ -8,7 +10,7 @@
 /// @param {Number} $percentage - percentage of `$color` in returned color
 /// @return {Color}
 @function tint($color, $percentage) {
-  @return mix(#fff, $color, $percentage);
+  @return color.mix(#fff, $color, $percentage);
 }
 
 /// Slightly darken a color
@@ -17,5 +19,12 @@
 /// @param {Number} $percentage - percentage of `$color` in returned color
 /// @return {Color}
 @function shade($color, $percentage) {
-  @return mix(#000, $color, $percentage);
+  @return color.mix(#000, $color, $percentage);
+}
+
+/// Legacy `lighten()` semantics: lightness is capped at 100% instead of
+/// overflowing, which `color.adjust($lightness: ...)` alone would allow.
+@function lighten-clamped($color, $amount) {
+  $room: 100% - color.channel($color, "lightness", $space: hsl);
+  @return color.adjust($color, $lightness: math.min($amount, $room));
 }

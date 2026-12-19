@@ -1,3 +1,4 @@
+@use "sass:math";
 /* ==========================================================================
    Responsive Embed
    Credit: Nicolas Gallagher and SUIT CSS.
@@ -43,24 +44,24 @@
 
 .responsive-embed-21by9 {
   &::before {
-    padding-top: percentage(calc(9 / 21));
+    padding-top: math.percentage(calc(9 / 21));
   }
 }
 
 .responsive-embed-16by9 {
   &::before {
-    padding-top: percentage(calc(9 / 16));
+    padding-top: math.percentage(calc(9 / 16));
   }
 }
 
 .responsive-embed-4by3 {
   &::before {
-    padding-top: percentage(calc(3 / 4));
+    padding-top: math.percentage(calc(3 / 4));
   }
 }
 
 .responsive-embed-1by1 {
   &::before {
-    padding-top: percentage(calc(1 / 1));
+    padding-top: math.percentage(calc(1 / 1));
   }
 }

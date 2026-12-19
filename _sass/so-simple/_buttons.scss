@@ -1,3 +1,5 @@
+@use "variables";
+
 /* ==========================================================================
    BUTTONS
    ========================================================================== */
@@ -11,13 +13,13 @@
   display: inline-block;
   margin-bottom: 0.25em;
   padding: 0.5em 1em;
-  font-family: $sans-serif-font-family;
+  font-family: variables.$sans-serif-font-family;
   font-size: 1rem;
   font-weight: bold;
   text-align: center;
   text-decoration: none;
   border-width: 0;
-  border-radius: $border-radius;
+  border-radius: variables.$border-radius;
   cursor: pointer;
 
   .icon {

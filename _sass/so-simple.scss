@@ -5,28 +5,34 @@
  * https://github.com/mmistakes/so-simple-theme/blob/master/LICENSE
 */
 
-@import "so-simple/functions";
-@import "so-simple/variables";
-@import "so-simple/mixins";
-@import "so-simple/vendor/breakpoint/breakpoint";
-@include breakpoint-set("to ems", true);
-@import "so-simple/vendor/lity/lity";
+@use "so-simple/functions/color";
+@use "so-simple/functions/em";
+@use "so-simple/functions/fluid-type";
+@use "so-simple/functions/yiq";
+@use "so-simple/variables";
+@use "so-simple/mixins/clearfix";
+@use "so-simple/mixins/float";
+@use "so-simple/mixins/image";
+@use "so-simple/mixins/lists";
+@use "so-simple/mixins/text-truncate";
+@use "so-simple/mixins/breakpoint";
+@use "so-simple/vendor/lity/lity";
 
 /* Core Styles */
-@import "so-simple/reset";
-@import "so-simple/base";
-@import "so-simple/tables";
+@use "so-simple/reset";
+@use "so-simple/base";
+@use "so-simple/tables";
 
 /* Components */
-@import "so-simple/global";
-@import "so-simple/page";
-@import "so-simple/author";
-@import "so-simple/entries";
-@import "so-simple/buttons";
-@import "so-simple/icons";
-@import "so-simple/notices";
-@import "so-simple/callouts";
-@import "so-simple/syntax-highlighting";
+@use "so-simple/global";
+@use "so-simple/page";
+@use "so-simple/author";
+@use "so-simple/entries";
+@use "so-simple/buttons";
+@use "so-simple/icons";
+@use "so-simple/notices";
+@use "so-simple/callouts";
+@use "so-simple/syntax-highlighting";
 
 /* Utility Clases */
-@import "so-simple/utilities";
+@use "so-simple/utilities";

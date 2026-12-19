@@ -1,3 +1,9 @@
+@use "sass:color";
+$yiq-contrasted-dark-default: #000 !default;
+$yiq-contrasted-light-default: #fff !default;
+$yiq-contrasted-threshold: 175 !default;
+$yiq-debug: false !default;
+
 /*
    Compass YIQ Color Contrast
    https://github.com/easy-designs/yiq-color-contrast
@@ -7,15 +13,15 @@
     $color,
     $threshold: $yiq-contrasted-threshold
   ) {
-    $red: red($color);
-    $green: green($color);
-    $blue: blue($color);
+    $red: color.channel($color, 'red', $space: rgb);
+    $green: color.channel($color, 'green', $space: rgb);
+    $blue: color.channel($color, 'blue', $space: rgb);
 
     $yiq: calc((($red*299) + ($green*587) + ($blue*114))/1000);
 
     @if $yiq-debug { @debug $yiq, $threshold; }
 
-    @return if($yiq >= $threshold, true, false);
+    @return if(sass($yiq >= $threshold): true; else: false);
   }
 
   @function yiq-contrast-color(
@@ -24,7 +30,7 @@
     $light: $yiq-contrasted-light-default,
     $threshold: $yiq-contrasted-threshold
   ) {
-    @return if(yiq-is-light($color, $threshold), $yiq-contrasted-dark-default, $yiq-contrasted-light-default);
+    @return if(sass(yiq-is-light($color, $threshold)): $yiq-contrasted-dark-default; else: $yiq-contrasted-light-default);
   }
 
   @mixin yiq-contrasted(

@@ -1,3 +1,4 @@
+@use "sass:color";
 /* Obsidian-style callouts.
    The transformer uses div/details rather than retaining blockquote, so normal
    quotation padding/italics and blockquote's last-child reset cannot leak in. */
@@ -66,8 +67,8 @@
   @each $type, $color in $callout-colors {
     .callout--#{$type} {
       // Skin colors live in a separate stylesheet, not main.scss's scope.
-      background-color: mix(#fff, $color, 94%);
-      border-color: mix(#fff, $color, 75%);
+      background-color: color.mix(#fff, $color, 94%);
+      border-color: color.mix(#fff, $color, 75%);
       border-left-color: $color;
 
       > .callout-title {
