@@ -10,7 +10,7 @@ tags:
   - ruby
   - sass
   - obsidian
-last_modified_at: 2026-12-20T00:46
+last_modified_at: 2026-12-20T05:26
 created: 2026-12-20T00:13
 ---
 博客从 2023 年的 [jekyll+obsidian 工作流]({% post_url 2023-12-20-jekyll-blog-deploy %}) 一直沿用到现在，这次升级前存在四类问题：
@@ -79,6 +79,9 @@ created: 2026-12-20T00:13
 | **12-20**<br>`a7f0991` | **本地预览持续报 `/favicon.ico`、`/apple-touch-icon.png`、`/apple-touch-icon-precomposed.png` 404** | **只有一行 `rel="shortcut icon"` 指向 `docs/images/logo.ico`**：<br>浏览器默认请求根目录 `/favicon.ico`，Safari 另外请求两个 apple-touch-icon。 | **由 `docs/images/logo.svg` 生成根目录图标**：<br>• `favicon.ico`（16/32/48）、`apple-touch-icon.png` 与 `-precomposed.png`（180×180，白底）；<br>• `head-custom.html` 改为 `rel="icon"`（ico + svg）与 `rel="apple-touch-icon"`。 |
 | **12-20**<br>`b5147fe` | **文章代码块中的 `page.url` 模板被渲染成实际网址** | `_config.yml` 为 `liquid: error_mode: strict`，同步脚本只给 `ruby` 代码块加 `raw`。 | 代码块外层手动加 Liquid 的 `raw` / `endraw` 标签对。 |
 | **12-20**<br>`b5147fe` | **文章间链接在页面上为 `href="2026-12-19-blog-upgrade.md"`** | `[标题](文件名.md)` 不经过同步脚本转换，Jekyll 原样输出。 | 改用 Obsidian 双链（双中括号内写文件名，竖线后写显示文字），同步脚本转为 `post_url`，生成 `/webpage/<slug>/`。 |
+| **12-20**<br>`ce490a2` | **文章表格中的金额显示为公式**<br>单元格里的 `$11.17 / 续费 $11.17` 显示为斜体的 `11.17/续费11.17`。 | 博客启用了 MathJax，同一段内两个 `$` 之间的内容被当作行内公式。 | 金额写成“11.17 美元”。 |
+| **12-20**<br>`ce490a2` | **表格单元格代码中的竖线拆出多余的列**<br>转义成反斜杠加竖线后，反斜杠显示在页面上。 | kramdown 表格以竖线分列；代码 span 内的反斜杠原样保留。 | 改用 HTML `<code>` 标签，竖线写成 <code>&amp;#124;</code>。 |
+| **12-20**<br>`0b5c94f` | **本地预览日志出现 ERROR**<br>`Errno::ECONNRESET: Connection reset by peer @ io_fillbuf`<br>`webrick-1.9.2/lib/webrick/httpserver.rb:82:in 'IO#eof?'` | **浏览器重置空闲的 keep-alive 连接**：<br>关闭、刷新或切换标签页时，浏览器直接重置连接；WEBrick 在 `sock.eof?` 处等待下一个请求时抛出异常，由 `rescue StandardError` 记为 ERROR。此时没有正在处理的请求。 | **`_plugins/webrick_quiet_disconnect.rb`**：<br>• `WEBrick::BasicLog#error` 跳过 `ECONNRESET`、`ECONNABORTED`、`EPIPE`，其余错误照常记录；<br>• 复现方法：发送 keep-alive 请求后以 `SO_LINGER=0` 关闭连接；不加载插件记录 1 次，加载后 2 次均不记录；<br>• 需重启 `jekyll serve` 生效，`jekyll build` 不使用 WEBrick。 |
 
 ---
 
@@ -121,3 +124,4 @@ created: 2026-12-20T00:13
 > - **12-19 `a00d17b`**：Sass 模块化，CSS 逐字节一致，警告 0 条
 > - **12-19 `518a4bf`**：`.ruby-version` 固定 Ruby 3.4.13，CI 读取同一文件
 > - **12-20 `a7f0991`**：根目录 favicon 与 apple-touch-icon
+> - **12-20 `0b5c94f`**：`jekyll serve` 不再记录客户端断开连接的 ERROR
