@@ -10,16 +10,16 @@ tags:
   - dns
   - github-pages
   - https
-last_modified_at: 2026-12-20T00:20
+last_modified_at: 2026-12-20T00:50
 created: 2026-12-20T00:13
 ---
-> 博客从 `roshameow.github.io/personal_homepage` 迁到 `blog.roshameow.com`。**一个 `.com` 域名每年 $11.17，DNS、HTTPS 证书、跳转规则全部免费**；主站 `roshameow.com` 暂时 302 到博客，留给以后的个人网站，旧地址由 GitHub 自动 301 到新地址。换域名真正要处理的不是 DNS，而是挂在旧网址上的东西：评论线程、搜索收录、自建服务的证书和限流。博客本身的升级见 [Jekyll 博客升级]({% post_url 2026-12-19-blog-upgrade %})，最早的部署流程见 [jekyll+obsidian 工作流]({% post_url 2023-12-20-jekyll-blog-deploy %})。
+> 博客从 `roshameow.github.io/personal_homepage` 迁到 `blog.roshameow.com`。**一个 `.com` 域名每年 $11.17，DNS、HTTPS 证书、跳转规则全部免费**；主站 `roshameow.com` 暂时 302 到博客，留给以后的个人网站，旧地址由 GitHub 自动 301 到新地址。除 DNS 外，还需要处理挂在旧网址上的评论线程、搜索收录，以及自建服务的证书和限流。博客本身的升级见 [Jekyll 博客升级]({% post_url 2026-12-19-blog-upgrade %})，最早的部署流程见 [jekyll+obsidian 工作流]({% post_url 2023-12-20-jekyll-blog-deploy %})。
 
 ## 1. 域名：注册商与名字
 
 ### 1.1 注册商：看续费价，不看首年价
 
-**同一个 `.com`，首年价差别不大，真正拉开差距的是续费价。** 个人网站最常被推荐的三家注册商，定价思路完全不同：Cloudflare 按注册局成本价卖、不加价；Porkbun 接近成本价；Namecheap 首年便宜，利润在续费里。我查价格时（2026-12）的情况如下：
+**同一个 `.com`，几家注册商的首年价接近，差别在续费价。** 个人网站常被推荐的三家注册商定价方式不同：Cloudflare 按注册局成本价卖、不加价；Porkbun 接近成本价；Namecheap 首年便宜，利润在续费里。我查价格时（2026-12）的情况如下：
 
 | 注册商 | `.com` 首年 | `.com` 续费 | WHOIS 隐私 | 附带条件 |
 |---|---|---|---|---|
@@ -27,11 +27,11 @@ created: 2026-12-20T00:13
 | Porkbun | $11.81 | $11.81 | 免费 | 无 |
 | Namecheap | 有促销 | $16–20 | 免费 | 无 |
 
-DNS 必须托管在 Cloudflare 这个条件对我反而是好事：免费套餐不限域名数量、不限子域名数量、不限查询次数，跳转规则和代理也都在里面。**最后选了 Cloudflare，一年 $11.17，打开自动续费，除此之外没有其他费用**。`.io`、`.ai` 这类后缀续费一年 $50–80 起，个人站没有必要。
+Cloudflare 要求 DNS 托管在 Cloudflare，免费套餐不限域名数量、不限子域名数量、不限查询次数，跳转规则和代理也都在里面。**最后选了 Cloudflare，一年 $11.17，打开自动续费，除此之外没有其他费用**。`.io`、`.ai` 这类后缀续费一年 $50–80 起，没有选。
 
 ### 1.2 名字：不用真名，先查 RDAP
 
-域名会出现在每个子域名里，也会被 WHOIS、证书透明度日志长期记录，所以我不想用真名，直接用了 GitHub ID。查一个名字有没有被注册，最直接的是注册局的 RDAP 接口：`.com` 查 `https://rdap.verisign.com/com/v1/domain/<名字>.com`，**返回 404 就是没被注册，200 就是已被注册**。其他后缀走 `https://rdap.org/domain/<名字>.<后缀>`，但 `.me`、`.io`、`.cc` 这类国家后缀的 RDAP 支持不完整，返回 404 不一定可注册，最后还是以注册商搜索页为准。我顺手批量查了一串同风格的变体，`.com` 基本都空着，选名字主要看好不好念、拼写会不会被听错。
+域名会出现在每个子域名里，也会被 WHOIS、证书透明度日志长期记录，所以不用真名，用了 GitHub ID。查一个名字有没有被注册，最直接的是注册局的 RDAP 接口：`.com` 查 `https://rdap.verisign.com/com/v1/domain/<名字>.com`，**返回 404 就是没被注册，200 就是已被注册**。其他后缀走 `https://rdap.org/domain/<名字>.<后缀>`，但 `.me`、`.io`、`.cc` 这类国家后缀的 RDAP 支持不完整，返回 404 不一定可注册，最后还是以注册商搜索页为准。我顺手批量查了一串同风格的变体，`.com` 基本都空着，选名字主要看好不好念、拼写会不会被听错。
 
 ## 2. 子域名规划：主站留空，博客单独放
 
@@ -85,7 +85,7 @@ flowchart LR
 
 ### 4.2 不能开 Cloudflare 代理：按 IP 限流会失效
 
-最省事的 HTTPS 方案是给这条记录开 Cloudflare 代理，证书由 Cloudflare 提供，服务器一行不改。但我的 nginx 配置了按访问者 IP 的限流（API 每秒 2 次），**开代理后 nginx 看到的 `$remote_addr` 全变成 Cloudflare 的出口 IP，所有访问者会挤在同几个 IP 的额度里，正常用户反而会被拒**。要开代理就得同时配 `set_real_ip_from` 加 Cloudflare 的 IP 段，改动面更大，所以我选择 DNS only，在服务器上自己签证书。
+改动最少的 HTTPS 方案是给这条记录开 Cloudflare 代理，证书由 Cloudflare 提供，服务器一行不改。但我的 nginx 配置了按访问者 IP 的限流（API 每秒 2 次），**开代理后 nginx 看到的 `$remote_addr` 全变成 Cloudflare 的出口 IP，所有访问者会挤在同几个 IP 的额度里，正常用户会被拒**。要开代理就得同时配 `set_real_ip_from` 加 Cloudflare 的 IP 段，改动面更大，所以我选择 DNS only，在服务器上自己签证书。
 
 ### 4.3 certbot 卡在点文件规则上
 
@@ -108,7 +108,7 @@ location ^~ /.well-known/acme-challenge/ {
 
 ### 5.2 Disqus：identifier 跟着网址变，旧评论会消失
 
-这是换域名里最隐蔽的一个坑。主题的 Disqus 模板把 `page.url | absolute_url` 同时当作 `page.url` 和 `page.identifier`，**域名一换，identifier 跟着变，Disqus 会把每篇文章当成新帖子，旧评论全部看不到**，而且页面不会报任何错。修法是把 identifier 固定成旧地址：
+主题的 Disqus 模板把 `page.url | absolute_url` 同时当作 `page.url` 和 `page.identifier`，**域名一换，identifier 跟着变，Disqus 会把每篇文章当成新帖子，旧评论全部看不到**，而且页面不会报任何错。修法是把 identifier 固定成旧地址：
 
 {% raw %}
 ```js
@@ -117,25 +117,17 @@ this.page.identifier = 'https://roshameow.github.io/personal_homepage{{ page.url
 ```
 {% endraw %}
 
-新文章也沿用这个前缀，规则保持一致。Disqus 后台的 Trusted Domains 我保持为空：**空列表表示任何域名都能加载评论**，加了新域名反而是在收紧限制。站点 shortname 里还带着旧的 github.io 字样，改不了也不影响使用。
+新文章也沿用这个前缀，规则保持一致。Disqus 后台的 Trusted Domains 我保持为空：**空列表表示任何域名都能加载评论**，添加域名后只允许列表内的域名加载。站点 shortname 里还带着旧的 github.io 字样，改不了也不影响使用。
 
-## 6. 排查：本机 dig 结果是假的
+## 6. 验证
 
-### 6.1 Clash 的 fake-ip
+### 6.1 绕过本地 DNS 查真实解析
 
-配完 DNS 第一时间用 `dig` 验证，结果返回 `198.18.0.193`，一度以为记录写错了。**`198.18.0.0/15` 是 Clash fake-ip 模式分配的假地址，本机所有 DNS 查询都被它接管**，连 `dig @1.1.1.1` 也被拦截（相关的分流问题记在 [网络问题]({% post_url 2026-10-07-网络问题 %})）。绕过本地 DNS 的办法是走 DoH，直接问 Cloudflare 或 Google 的解析器：
-
-```bash
-curl -s -H 'accept: application/dns-json' \
-  "https://cloudflare-dns.com/dns-query?name=blog.roshameow.com&type=CNAME"
-curl -s "https://dns.google/resolve?name=roshameow.com&type=TXT"
-```
-
-DoH 返回的才是公网真实解析。新加的 TXT 记录在 Google 解析器上几秒钟就能查到，Search Console 和 GitHub 的验证都是加完记录立刻通过的。
+本机 `dig` 返回的是 `198.18.0.0/15` 内的地址，不是 Cloudflare 上配置的记录：Clash Fake-IP 接管了本机 DNS 查询，`dig @1.1.1.1` 也被拦截。验证 DNS 改用 DoH 直接查询 Cloudflare 或 Google 的解析器，具体命令和原因记在 [网络问题]({% post_url 2026-10-07-网络问题 %}) 第四节第 15 项。新加的 TXT 记录在 Google 解析器上几秒内可查到，Search Console 和 GitHub 的验证都在加完记录后直接通过。
 
 ### 6.2 验证清单
 
-最后用一组 `curl` 把所有入口走一遍，确认跳转码和证书都对：
+用一组 `curl` 检查所有入口的状态码、跳转目标和证书：
 
 | 请求 | 结果 |
 |---|---|
