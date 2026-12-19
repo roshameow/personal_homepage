@@ -5,7 +5,7 @@ The sibling `README.md` is ready to use as the root README of the public `rosham
 Suggested public profile fields:
 
 - Bio: Building tools for quantitative research and AI-assisted engineering. Python, Rust, TypeScript.
-- Website: https://roshameow.github.io/personal_homepage/
+- Website: https://blog.roshameow.com/
 
 Suggested pinned repositories, in order:
 

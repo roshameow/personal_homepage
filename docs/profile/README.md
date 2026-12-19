@@ -18,4 +18,4 @@ Python · Rust · TypeScript · MongoDB · Tauri · Vue · React
 
 I welcome conversations about quantitative research tooling, research automation and coding-agent workflows.
 
-[Website](https://roshameow.github.io/personal_homepage/)
+[Website](https://blog.roshameow.com/)

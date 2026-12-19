@@ -4,7 +4,9 @@
     <script>
       var disqus_config = function () {
         this.page.url = '{{ page.url | absolute_url }}';
-        this.page.identifier = '{{ page.url | absolute_url }}';
+        // Keep the identifier on the pre-2026-12 address so existing threads stay attached
+        // after the move from roshameow.github.io/personal_homepage to blog.roshameow.com.
+        this.page.identifier = 'https://roshameow.github.io/personal_homepage{{ page.url }}';
       };
 
       (function() {

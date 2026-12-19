@@ -1,6 +1,6 @@
 # roshameow — Projects & Notes
 
-[Visit the website](https://roshameow.github.io/personal_homepage/) · [GitHub](https://github.com/roshameow)
+[Visit the website](https://blog.roshameow.com/) · [GitHub](https://github.com/roshameow)
 
 Notes on quantitative research tools, software engineering, computer vision, graphics and personal projects.
 
@@ -23,8 +23,8 @@ bundle install
 bundle exec jekyll serve
 ```
 
-The configured site path is `/personal_homepage/`. Posts live under `docs/_posts/`; navigation and site settings are in `_data/` and `_config.yml`.
+The site is served at the root path (`baseurl` is empty), so the local preview is at `http://localhost:4000/`. Posts live under `docs/_posts/`; navigation and site settings are in `_data/` and `_config.yml`.
 
 ## Theme attribution
 
-Based on Michael Rose's [So Simple Jekyll theme](https://github.com/mmistakes/so-simple-theme), used under its [MIT license](LICENSE). Original theme documentation is available upstream. This repository contains the personal site; the upstream theme demo is maintained separately.
+Based on Michael Rose's [So Simple Jekyll theme](https://github.com/mmistakes/so-simple-theme), used under its [MIT license](LICENSE). The theme has since been customized heavily and is maintained here directly; it no longer tracks or loads the upstream gem.
