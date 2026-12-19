@@ -21,9 +21,9 @@ sass:
 locale: en-US
 title: "Liu, Wen's Home Page"
 description: "Work, Experiments and Ideas."
-domain: roshameow.github.io       # if you want to force HTTPS, specify the domain without the http at the start, e.g. example.com
-url: "https://roshameow.github.io/" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
-baseurl: "/personal_homepage" # the subpath of your site, e.g. "/blog"
+domain: blog.roshameow.com       # if you want to force HTTPS, specify the domain without the http at the start, e.g. example.com
+url: "https://blog.roshameow.com" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+baseurl: "" # the subpath of your site, e.g. "/blog"
 
 # logo: /docs/images/logo.svg # path of site logo, e.g. "/images/logo.png"
 date_format: "%B %-d, %Y"
